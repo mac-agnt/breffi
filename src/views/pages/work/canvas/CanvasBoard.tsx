@@ -11,7 +11,7 @@ type Props = {
 const eur = (n: number) => "€" + Math.round(n).toLocaleString("en-IE");
 const TAGS = ["High", "Medium", "Low"];
 const tagTone = (t?: string) => (t === "High" ? "bad" : t === "Medium" ? "warn" : "");
-const WHO = ["me", "aoife", "tom", "niamh", "seamus"];
+const WHO = ["me", "sophie", "emma", "sarah", "chloe"];
 
 export function Avatar({ who, size = 22 }: { who: string; size?: number }) {
   const p = PEOPLE[who];
@@ -96,9 +96,9 @@ export default function CanvasBoard({ board, kind, update }: Props) {
         )}
         {pipeline ? (
           <div className="cv-board-sum">
-            <span>Open pipeline <b>{eur(openValue)}</b></span>
-            <span>Won <b>{eur(total(lastCol))}</b></span>
-            <span>{board.cards.length} deals</span>
+            <span>Open value <b>{eur(openValue)}</b></span>
+            <span>Last stage <b>{eur(total(lastCol))}</b></span>
+            <span>{board.cards.length} cards</span>
           </div>
         ) : (
           <div className="cv-board-sum">
@@ -221,13 +221,13 @@ export default function CanvasBoard({ board, kind, update }: Props) {
                   </div>
                 ))}
                 {adding === col.id ? (
-                  <input className="cv-inline cv-addinput" autoFocus placeholder={pipeline ? "Company name" : "What needs doing?"} value={draft}
+                  <input className="cv-inline cv-addinput" autoFocus placeholder={pipeline ? "Name or reference" : "What needs doing?"} value={draft}
                     onChange={(e) => setDraft(e.target.value)}
                     onKeyDown={(e) => { if (e.key === "Enter") addCard(col.id); if (e.key === "Escape") { setDraft(""); setAdding(null); } }}
                     onBlur={() => addCard(col.id)} />
                 ) : (
                   <button className="cv-addcard" onClick={() => { setDraft(""); setAdding(col.id); }}>
-                    <Ico d="plus" size={13} /> {pipeline ? "Add deal" : "Add card"}
+                    <Ico d="plus" size={13} /> {pipeline ? "Add item" : "Add card"}
                   </button>
                 )}
               </div>

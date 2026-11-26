@@ -117,7 +117,7 @@ export function seedBoards(): Record<string, Board> {
 
 export function blankBoard(kind: Kind): Board {
   return kind === "pipeline"
-    ? { view: "board", columns: [{ id: "new", name: "New" }, { id: "quoted", name: "Quoted" }, { id: "talks", name: "Negotiating" }, { id: "won", name: "Won" }], cards: [] }
+    ? { view: "board", columns: [{ id: "new", name: "New" }, { id: "quoted", name: "Contacted" }, { id: "talks", name: "Booking requested" }, { id: "won", name: "Booked" }], cards: [] }
     : { view: "board", columns: [{ id: "todo", name: "Not started" }, { id: "doing", name: "In progress" }, { id: "done", name: "Done" }], cards: [] };
 }
 

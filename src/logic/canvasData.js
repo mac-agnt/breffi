@@ -1,32 +1,34 @@
 /* Seed data for Work › Canvas (pages, sheets, trackers, pipelines and files).
-   Re-skin per client like data.js: names, folders, people and contents. */
+   Re-skin per client like data.js: names, folders, people and contents.
+   All names, IDs and figures are synthetic demo data. */
 
 /* People who own or edit things. "me" is whoever is signed in. */
 export const CANVAS_PEOPLE = {
-  me:       {name:"Martin Kilbride", short:"Me", initials:"MK", tint:"var(--accent)"},
-  aoife:    {name:"Aoife Nolan", short:"Aoife Nolan", initials:"AN", tint:"#9fd6f0"},
-  tom:      {name:"Tom Walsh", short:"Tom Walsh", initials:"TW", tint:"#e6c78a"},
-  niamh:    {name:"Niamh Cronin", short:"Niamh Cronin", initials:"NC", tint:"#c8b4f0"},
-  seamus:   {name:"Séamus Byrne", short:"Séamus Byrne", initials:"SB", tint:"#e2a08c"},
+  me:       {name:"David O'Malley", short:"Me", initials:"DO", tint:"var(--accent)"},
+  sophie:   {name:"Sophie Ryan", short:"Sophie Ryan", initials:"SR", tint:"#9fd6f0"},
+  emma:     {name:"Dr. Emma Byrne", short:"Emma Byrne", initials:"EB", tint:"#e6c78a"},
+  sarah:    {name:"Sarah Walsh", short:"Sarah Walsh", initials:"SW", tint:"#c8b4f0"},
+  chloe:    {name:"Chloe Brennan", short:"Chloe Brennan", initials:"CB", tint:"#e2a08c"},
+  megan:    {name:"Megan O'Connor", short:"Megan O'Connor", initials:"MO", tint:"#a8e0c0"},
+  rachel:   {name:"Rachel Nolan", short:"Rachel Nolan", initials:"RN", tint:"#f0c48a"},
   uploaded: {name:"Uploaded", short:"Uploaded", initials:"", tint:""},
   signed:   {name:"Signatures", short:"Signatures", initials:"", tint:""}
 };
 
 export const CANVAS_FOLDERS = [
-  {id:"clients", name:"Clients", parent:null},
-  {id:"casey", name:"Casey Builders", parent:"clients"},
-  {id:"dunne", name:"Dunne & Sons Ltd", parent:"clients"},
-  {id:"fitz", name:"Fitzgerald Heating", parent:"clients"},
-  {id:"riverside", name:"Riverside Developments", parent:"clients"},
-  {id:"os", name:"Company OS", parent:null},
-  {id:"sales", name:"Sales", parent:"os"},
-  {id:"accounts", name:"Accounts and finance", parent:"os"},
-  {id:"hr", name:"People and HR", parent:"os"},
-  {id:"depots", name:"Depots", parent:null},
-  {id:"ballincollig", name:"Ballincollig", parent:"depots"},
-  {id:"mallow", name:"Mallow yard", parent:"depots"},
-  {id:"compliance", name:"Compliance", parent:null},
-  {id:"proposals", name:"Proposals", parent:null},
+  {id:"practice", name:"Practice OS", parent:null},
+  {id:"frontdesk", name:"Front desk", parent:"practice"},
+  {id:"recalls", name:"Recalls", parent:"frontdesk"},
+  {id:"finance", name:"Finance", parent:"practice"},
+  {id:"hr", name:"People and HR", parent:"practice"},
+  {id:"sops", name:"SOPs", parent:null},
+  {id:"hygiene", name:"Hygiene", parent:"sops"},
+  {id:"growth", name:"Growth", parent:null},
+  {id:"surgeries", name:"Surgeries", parent:null},
+  {id:"surgery1", name:"Surgery 1", parent:"surgeries"},
+  {id:"surgery2", name:"Surgery 2", parent:"surgeries"},
+  {id:"policies", name:"Policies", parent:null},
+  {id:"plans", name:"Planning", parent:null},
   {id:"signed", name:"Signed documents", parent:null},
   {id:"templates", name:"Templates", parent:null}
 ];
@@ -35,133 +37,139 @@ export const CANVAS_FOLDERS = [
    access: me (only me) | people (n people) | company | public (link) | records
    ago: minutes since the last activity. live: who has it open right now. */
 export const CANVAS_DOCS = [
-  {id:"d-casey-plan", title:"Casey Builders account plan 2027", kind:"page", folder:"casey", owner:"aoife", access:"people", people:3, ago:52, shared:true, live:["aoife"]},
-  {id:"d-move", title:"Ballincollig depot move", kind:"tracker", folder:"ballincollig", owner:"tom", access:"people", people:4, ago:130, shared:true, live:["tom","niamh"]},
-  {id:"d-dunne-plan", title:"Dunne & Sons recovery plan", kind:"page", folder:"dunne", owner:"me", access:"me", ago:240},
-  {id:"d-pipeline", title:"Trade account pipeline", kind:"pipeline", folder:"sales", owner:"me", access:"company", ago:60 * 20, starred:true},
-  {id:"d-monthend", title:"Month-end close checklist", kind:"tracker", folder:"accounts", owner:"aoife", access:"company", ago:60 * 26, shared:true, starred:true},
-  {id:"d-prop-river", title:"Riverside block C heating proposal", kind:"page", folder:"proposals", owner:"me", access:"people", people:2, ago:60 * 30},
-  {id:"d-quote", title:"Quote calculator", kind:"sheet", folder:"sales", owner:"me", access:"company", ago:60 * 72, starred:true, live:["aoife"]},
-  {id:"d-stock", title:"Weekly stock check", kind:"sheet", folder:"mallow", owner:"niamh", access:"company", ago:60 * 24 * 2, shared:true},
-  {id:"d-playbook", title:"Credit control playbook", kind:"page", folder:"accounts", owner:"aoife", access:"company", ago:60 * 24 * 5, shared:true},
-  {id:"d-vans", title:"Van fleet costs 2026", kind:"sheet", folder:"accounts", owner:"tom", access:"people", people:2, ago:60 * 24 * 6, shared:true},
-  {id:"f-fitz-prop", title:"Fitzgerald Heating boiler upgrade.pdf", kind:"pdf", folder:"proposals", owner:"me", access:"public", ago:60 * 24 * 7, size:"640 KB", pages:4,
-   body:["Proposal to replace the oil boiler at the Fitzgerald Heating showroom with a 30kW condensing gas combi, including flue, controls and a system flush.",
-     "Fixed price €6,840 plus VAT at 13.5%. Works take two days and the showroom stays open throughout.",
-     "Valid for 30 days. Payment on 30-day trade terms once the commissioning certificate is issued."]},
-  {id:"d-prices", title:"Price list Q1 2027", kind:"sheet", folder:"sales", owner:"me", access:"public", ago:60 * 24 * 8},
-  {id:"d-onboarding", title:"Installer onboarding", kind:"page", folder:"hr", owner:"tom", access:"company", ago:60 * 24 * 13, shared:true},
-  {id:"f-casey-fw", title:"Casey Builders framework 2026.pdf", kind:"pdf", folder:"casey", owner:"uploaded", access:"records", ago:60 * 24 * 21, size:"412 KB", pages:6,
-   body:["The framework sets the discount tiers for 2026 and the payment terms Casey Builders trade on. Tier two applies from €40k of annual spend, which they passed in August.",
-     "Pricing is fixed to the June supplier agreement, so a change on the Munster side flows through here rather than being renegotiated separately.",
-     "Termination requires sixty days' notice on either side. Nothing in the document blocks putting the account on stop for non-payment."]},
-  {id:"f-dunne-credit", title:"Dunne & Sons credit application.pdf", kind:"pdf", folder:"dunne", owner:"uploaded", access:"records", ago:60 * 24 * 19, size:"1.2 MB", pages:4,
-   body:["The original 2011 application, signed by Liam Dunne, setting a €20,000 limit against thirty-day terms.",
-     "Days-to-pay ran at twelve for most of that period and moved to seventy-four after May 2026, which is what put the account on stop.",
-     "The personal guarantee in section four is still in force and has never been called on."]},
-  {id:"f-mallow", title:"Mallow yard licence.pdf", kind:"pdf", folder:"mallow", owner:"uploaded", access:"records", ago:60 * 24 * 40, size:"220 KB", pages:3,
-   body:["Licence to occupy the yard at Mallow Business Park for storage of plumbing and heating stock. Term runs to 31 March 2028.",
-     "Rent is €1,450 a month, reviewed every two years. Hazardous materials need written consent from the landlord first."]},
-  {id:"f-gas", title:"Gas Safe certificates 2026.pdf", kind:"pdf", folder:"compliance", owner:"uploaded", access:"records", ago:60 * 24 * 55, size:"2.4 MB", pages:9,
-   body:["Current registration certificates for all nine installers. Séamus Byrne's renewal is due in January and has been booked.",
-     "Each certificate lists the categories the installer is cleared for. Commercial catering is limited to two people."]},
-  {id:"f-signed-munster", title:"Munster Plumbing supply agreement 2027 (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 13, size:"318 KB", pages:3,
-   body:["Supply agreement between Munster Plumbing Supplies and Kilbride Group for 2027. Signed by Cathal Moore and Martin Kilbride.",
-     "Prices hold to 31 March 2027, then move with the published list. Delivery to Little Island within two working days."]},
-  {id:"f-signed-fitz", title:"Fitzgerald Heating credit application (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 16, size:"204 KB", pages:2,
-   body:["Credit application from Fitzgerald Heating for a €15,000 limit on thirty-day terms. Signed by Máire Fitzgerald and Aoife Nolan."]},
-  {id:"f-signed-seamus", title:"Séamus Byrne contract variation (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 22, size:"96 KB", pages:2,
-   body:["Variation to Séamus Byrne's employment contract moving his base to Ballincollig from 1 December 2026. Signed by Séamus Byrne and Martin Kilbride."]},
-  {id:"f-signed-river", title:"Riverside Developments site access (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 29, size:"151 KB", pages:2,
-   body:["Site access agreement for block C at the Riverside scheme. Signed by Gráinne Walsh and Martin Kilbride."]},
-  {id:"d-tpl-proposal", title:"Proposal template", kind:"page", folder:"templates", owner:"me", access:"company", ago:60 * 24 * 34},
-  {id:"d-tpl-survey", title:"Site survey form", kind:"page", folder:"templates", owner:"seamus", access:"company", ago:60 * 24 * 41, shared:true},
-  {id:"d-tpl-costing", title:"Job costing sheet", kind:"sheet", folder:"templates", owner:"me", access:"company", ago:60 * 24 * 48},
-  {id:"b-prices-25", title:"Price list 2025", kind:"sheet", folder:"sales", owner:"me", access:"company", ago:60 * 24 * 9, binned:true},
-  {id:"b-xmas", title:"Christmas opening hours, draft", kind:"page", folder:"", owner:"niamh", access:"company", ago:60 * 24 * 3, binned:true, shared:true}
+  {id:"d-90day", title:"Practice operating plan: first 90 days", kind:"page", folder:"plans", owner:"me", access:"people", people:3, ago:52, shared:true, live:["sophie"]},
+  {id:"d-sops", title:"SOP adoption tracker", kind:"tracker", folder:"sops", owner:"sophie", access:"people", people:4, ago:130, shared:true, live:["sophie","sarah"]},
+  {id:"d-booking", title:"Booking rules v1 (administrative)", kind:"page", folder:"frontdesk", owner:"chloe", access:"company", ago:240, shared:true},
+  {id:"d-enquiries", title:"Enquiry pipeline", kind:"pipeline", folder:"growth", owner:"chloe", access:"company", ago:60 * 2, shared:true, starred:true},
+  {id:"d-monthend", title:"Month-end close checklist", kind:"tracker", folder:"finance", owner:"sophie", access:"company", ago:60 * 5, shared:true, starred:true},
+  {id:"d-plans", title:"Treatment plan follow-up", kind:"pipeline", folder:"growth", owner:"me", access:"people", people:3, ago:60 * 7},
+  {id:"d-close", title:"Daily close, November", kind:"sheet", folder:"finance", owner:"sophie", access:"people", people:2, ago:60 * 3, shared:true, starred:true, live:["sophie"]},
+  {id:"d-recalls", title:"Recall queue, November", kind:"sheet", folder:"recalls", owner:"chloe", access:"company", ago:60 * 20, shared:true},
+  {id:"d-dna", title:"Missed appointment follow-up", kind:"page", folder:"frontdesk", owner:"chloe", access:"company", ago:60 * 24 * 2, shared:true},
+  {id:"d-export", title:"Accountant export preview", kind:"sheet", folder:"finance", owner:"sophie", access:"people", people:2, ago:60 * 24, shared:true},
+  {id:"f-floor", title:"Practice floor plan.pdf", kind:"pdf", folder:"surgeries", owner:"uploaded", access:"records", ago:60 * 24 * 7, size:"640 KB", pages:2,
+   body:["Placeholder file for the demo. The practice floor plan would be uploaded here.",
+     "Surgery 1 and Surgery 2 are shown on the plan. No real drawings are included."]},
+  {id:"d-chair", title:"Chair minutes, 27 Nov", kind:"sheet", folder:"surgeries", owner:"sophie", access:"company", ago:60 * 4, shared:true},
+  {id:"d-script", title:"Front desk phone script (enquiries)", kind:"page", folder:"frontdesk", owner:"chloe", access:"company", ago:60 * 24 * 4, shared:true},
+  {id:"d-onboarding", title:"Staff onboarding: first week", kind:"page", folder:"hr", owner:"sophie", access:"company", ago:60 * 24 * 13, shared:true},
+  {id:"f-service", title:"Equipment service schedule 2026.pdf", kind:"pdf", folder:"surgery2", owner:"uploaded", access:"records", ago:60 * 24 * 21, size:"412 KB", pages:3,
+   body:["Placeholder file for the demo. The equipment service schedule would be uploaded here.",
+     "Service dates for Surgery 1 and Surgery 2 are tracked in the Calendar, not in this file."]},
+  {id:"f-rota", title:"Staff rota, December.pdf", kind:"pdf", folder:"hr", owner:"uploaded", access:"records", ago:60 * 24 * 3, size:"180 KB", pages:2,
+   body:["Placeholder file for the demo. The December rota would be uploaded here once Sophie Ryan signs it off."]},
+  {id:"f-insurance", title:"Practice insurance schedule 2026.pdf", kind:"pdf", folder:"policies", owner:"uploaded", access:"records", ago:60 * 24 * 40, size:"220 KB", pages:3,
+   body:["Placeholder file for the demo. No real policy details are included."]},
+  {id:"f-privacy", title:"Privacy notice, draft.pdf", kind:"pdf", folder:"policies", owner:"uploaded", access:"records", ago:60 * 24 * 55, size:"310 KB", pages:4,
+   body:["Placeholder file for the demo. A draft privacy notice would sit here for review.",
+     "This is not a finished policy and makes no compliance claim."]},
+  {id:"f-signed-accountant", title:"Accountant engagement letter (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 13, size:"318 KB", pages:3,
+   body:["Sample engagement letter between Dental Practice OS and the external accountant for monthly bookkeeping exports. Signed by David O'Malley.",
+     "Synthetic demo document. Not a real agreement."]},
+  {id:"f-signed-sarah", title:"Hygienist contract variation, Sarah Walsh (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 16, size:"204 KB", pages:2,
+   body:["Sample variation moving Sarah Walsh's Friday sessions to Surgery 2. Signed by Sarah Walsh and David O'Malley.",
+     "Synthetic demo document. Not a real contract."]},
+  {id:"f-signed-cleaning", title:"Cleaning services agreement (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 22, size:"96 KB", pages:2,
+   body:["Sample agreement for evening cleaning of the practice, Monday to Friday. Signed by Sophie Ryan for the practice.",
+     "Synthetic demo document. Not a real agreement."]},
+  {id:"f-signed-it", title:"IT support agreement (signed).pdf", kind:"pdf", folder:"signed", owner:"signed", access:"records", ago:60 * 24 * 29, size:"151 KB", pages:2,
+   body:["Sample IT support agreement covering front desk and surgery workstations. Signed by David O'Malley.",
+     "Synthetic demo document. Not a real agreement."]},
+  {id:"d-tpl-sop", title:"SOP template", kind:"page", folder:"templates", owner:"sophie", access:"company", ago:60 * 24 * 34, shared:true},
+  {id:"d-tpl-huddle", title:"Morning huddle notes", kind:"page", folder:"templates", owner:"me", access:"company", ago:60 * 24 * 41},
+  {id:"d-tpl-close", title:"Daily close sheet", kind:"sheet", folder:"templates", owner:"sophie", access:"company", ago:60 * 24 * 48, shared:true},
+  {id:"b-fees-25", title:"Fee schedule 2025", kind:"sheet", folder:"finance", owner:"me", access:"company", ago:60 * 24 * 9, binned:true},
+  {id:"b-xmas", title:"Christmas opening hours, draft", kind:"page", folder:"", owner:"chloe", access:"company", ago:60 * 24 * 3, binned:true, shared:true}
 ];
 
 /* Page contents. Each block: [type, text, checked]. Types: h1 h2 h3 p bullet number todo quote callout divider */
 export const CANVAS_PAGES = {
-  "d-casey-plan": [
-    ["callout","Tier two pricing applies from €40k of annual spend. Casey passed it in August, so every 2027 quote starts from tier two."],
-    ["h2","Where the account stands"],
-    ["p","Casey Builders are the best payers on the book: twelve days on average, €6,120 open today and nothing overdue. Most of their spend is first fix for the Carrigaline and Ballincollig schemes."],
-    ["h2","Goals for 2027"],
-    ["todo","Get the 2027 trade terms signed. Sent through Signatures, waiting on Dermot.", false],
-    ["todo","Quote Carrigaline phase two first fix", true],
-    ["todo","Move them onto monthly statements", false],
-    ["h2","Contacts"],
-    ["bullet","Dermot Casey, buyer. Prefers WhatsApp for quotes and wants prices held to March."],
-    ["bullet","Accounts go to accounts@caseybuilders.ie, not to Dermot."],
-    ["quote","If you can hold the June copper price until March, the whole of phase two goes through you. Dermot, call on 14 Nov."]
+  "d-90day": [
+    ["callout","Month to date (1-26 Nov): 64 enquiries, 41 booked (64.1%). DNA rate 7.2%, 21 of 292 appointments that were due to go ahead."],
+    ["h2","Where the practice stands"],
+    ["p","312 appointments so far this month: 271 attended, 20 cancelled and 21 DNA. Collections are €42,680 against €44,250 of posted treatment charges. 12 treatment plans are open at €18,400, which is not revenue until the work is done."],
+    ["h2","The first 90 days"],
+    ["todo","Daily close reconciled every evening, with any difference owned by Sophie", false],
+    ["todo","Booking rules v1 written down and used at the front desk", true],
+    ["todo","SOP adoption tracker covering all 20 procedure categories", true],
+    ["todo","Recall queue reviewed three times a week, not once a month", false],
+    ["todo","DNA rate under 6% by the end of February", false],
+    ["h2","Who owns what"],
+    ["bullet","Sophie Ryan: daily close, month-end, accountant export, SOPs."],
+    ["bullet","Chloe Brennan: enquiries, callbacks, recalls, booking rules."],
+    ["bullet","Dr. Emma Byrne and Sarah Walsh: review SOP drafts for their sessions."],
+    ["quote","I want to open one screen in the morning and know what needs me. Everything else should run without a phone call. David, 12 Nov."]
   ],
-  "d-dunne-plan": [
-    ["callout","On stop since 11 Nov. €28,410 open across nine invoices, the oldest at 74 days."],
-    ["h2","The offer"],
-    ["p","A payment plan: €8,000 now, then €5,100 a month for four months. The stop lifts once the first payment clears, with new orders on pro-forma until the balance is under €10,000."],
-    ["h2","Next steps"],
-    ["todo","Check the personal guarantee in section four still holds", true],
-    ["todo","Call Liam Dunne before Friday", false],
-    ["todo","Send the payment plan for signature", false],
-    ["p","If Liam says no, the guarantee is the fallback. Aoife has the paperwork."]
+  "d-booking": [
+    ["callout","Administrative rules only. Anything clinical is the treating dentist's call, not the front desk's."],
+    ["h2","Offering slots"],
+    ["bullet","New patient examinations are offered the first free slot in either surgery."],
+    ["bullet","Hygiene appointments book with Sarah Walsh in Surgery 2 unless the patient asks otherwise."],
+    ["bullet","Emergency appointment intake: hold one slot each morning and each afternoon until 11:00 and 15:00."],
+    ["h2","Confirmations"],
+    ["number","Booking confirmed by text and email straight away."],
+    ["number","Reminder two working days before."],
+    ["number","Second reminder the morning before, with a link to cancel or move."],
+    ["h2","Cancellations"],
+    ["p","A cancelled slot goes straight onto the callback list. Chloe offers it to anyone waiting before it is released."]
   ],
-  "d-prop-river": [
-    ["h2","Scope"],
-    ["p","Heating and hot water for the 24 apartments in block C: air-to-water heat pumps, underfloor heating on every floor and a central plant room."],
-    ["bullet","Design, supply and install, including commissioning"],
-    ["bullet","BER-compliant controls in each apartment"],
-    ["bullet","Two-year labour warranty, manufacturer warranty on plant"],
-    ["h2","Price"],
-    ["p","€186,400 plus VAT, in three stage payments: 30% on order, 50% at first fix, 20% on commissioning."],
-    ["h2","Programme"],
-    ["p","Eleven weeks on site from the start of February, working around the dry-lining crew."]
-  ],
-  "d-playbook": [
-    ["p","How we chase, in order. Helios runs the first three steps on its own and stops at the fourth for a person."],
-    ["h2","The ladder"],
-    ["number","Day 1 past due: a friendly reminder with the invoice attached."],
-    ["number","Day 7: a second reminder, copying the account owner."],
-    ["number","Day 14: a phone call, logged against the account."],
-    ["number","Day 30: the account goes on stop. Aoife or Martin approves."],
-    ["h2","Accounts on watch"],
-    ["p","Dunne & Sons Ltd is on stop at 74 days. Fitzgerald Heating and Riverside Developments are on watch past 60 days."],
+  "d-dna": [
+    ["p","How we follow up a missed appointment. The Booking Agent drafts the first two steps and Chloe approves before anything is sent."],
+    ["h2","The steps"],
+    ["number","Same day: a short text asking the patient to rebook."],
+    ["number","Day 2: a phone call from reception, logged on the patient record."],
+    ["number","Day 7: a letter or email with the next available slots."],
+    ["number","Second DNA in twelve months: flagged to Sophie for review."],
+    ["h2","This month"],
+    ["p","21 DNAs from 1 to 26 November, a rate of 7.2%. 14 have rebooked, 7 are still with reception."],
     ["divider"],
-    ["p","Last reviewed by Aoife Nolan, November 2026."]
+    ["p","Last reviewed by Chloe Brennan, November 2026."]
+  ],
+  "d-script": [
+    ["p","For new enquiries by phone. Keep it short and friendly, and never give clinical advice on the call."],
+    ["h2","Opening"],
+    ["number","Answer with the practice name and your first name."],
+    ["number","Ask how they heard about us and log the channel on the enquiry."],
+    ["h2","Booking"],
+    ["number","Offer the first two available slots, one in each surgery if possible."],
+    ["number","Take name, phone and email, and read them back."],
+    ["number","If they are not ready to book, log the enquiry as Awaiting response and set a callback."],
+    ["h2","If they ask a clinical question"],
+    ["p","Say a dentist will go through that at the appointment, and offer the earliest slot."]
   ],
   "d-onboarding": [
-    ["p","What a new installer needs in their first week, in the order they need it."],
+    ["p","What a new team member needs in their first week, in the order they need it."],
     ["h2","Day one"],
-    ["todo","Van keys, fuel card and the stock app on their phone", false],
-    ["todo","Gas Safe certificate copied into Compliance", false],
-    ["todo","Shadow Séamus on two jobs", false],
+    ["todo","Login for the practice system and the shared inbox", false],
+    ["todo","Walk through the booking rules with Chloe", false],
+    ["todo","Read the SOPs for their role in the SOP adoption tracker", false],
     ["h2","By Friday"],
-    ["todo","First solo service call, checked by a senior installer", false],
-    ["todo","Timesheet and mileage set up with Accounts", false]
+    ["todo","Sit in on a morning huddle and a daily close", false],
+    ["todo","Rota and payroll details set up with Sophie", false]
   ],
-  "d-tpl-proposal": [
-    ["h2","Scope"],
-    ["p","What we will do, room by room or system by system."],
-    ["h2","Price"],
-    ["p","The fixed price, VAT rate and stage payments."],
-    ["h2","Programme"],
-    ["p","Start date, time on site and what we need from the client."],
-    ["h2","Terms"],
-    ["p","Valid for 30 days. Thirty-day trade terms once the commissioning certificate is issued."]
+  "d-tpl-sop": [
+    ["callout","Operational steps only. Clinical content is owned by the treating dentist and is not written here."],
+    ["h2","Purpose"],
+    ["p","What this procedure category covers, in one or two sentences."],
+    ["h2","Owner and version"],
+    ["p","Owner, version number, date of last review and who approved it."],
+    ["h2","Before the appointment"],
+    ["p","Booking, reminders and anything the front desk prepares."],
+    ["h2","After the appointment"],
+    ["p","Charges posted, next appointment or recall set, and any follow-up."]
   ],
-  "d-tpl-survey": [
-    ["p","Fill this in on site. Photos go in the job folder."],
-    ["h2","Property"],
-    ["bullet","Address and access notes"],
-    ["bullet","Existing system and age"],
-    ["h2","Readings"],
-    ["bullet","Gas pressure at the meter"],
-    ["bullet","Flow rate and temperature at the furthest outlet"],
-    ["h2","Recommendation"],
-    ["p","What we would fit, and why."]
+  "d-tpl-huddle": [
+    ["p","Ten minutes at 08:30. Standing up."],
+    ["h2","Today"],
+    ["bullet","Chair minutes booked in each surgery"],
+    ["bullet","Gaps and cancellations to fill"],
+    ["h2","Yesterday"],
+    ["bullet","Daily close: reconciled or not"],
+    ["h2","Anything else"],
+    ["p","Who needs help, and with what."]
   ],
   "b-xmas": [
-    ["p","Counters close at 1pm on 24 Dec and reopen on 29 Dec. Mallow yard stays closed until 2 Jan."]
+    ["p","The practice closes at 13:00 on 24 Dec and reopens on 29 Dec. Emergency intake runs by phone on 29 and 30 Dec."]
   ],
   "t-meeting": [
     ["p","Date, time and who was there."],
@@ -175,118 +183,141 @@ export const CANVAS_PAGES = {
 /* Sheets. rows: first row first; strings starting with = are formulas.
    fmt: per-column number format (eur | pct). bold: 1-based rows drawn bold. */
 export const CANVAS_SHEETS = {
-  "d-quote": [
-    {name:"Quote", widths:{A:210, E:170}, fmt:{C:"eur", D:"eur"}, bold:[1, 11],
+  "d-close": [
+    {name:"November", widths:{A:130, B:150, I:260}, fmt:{C:"eur", D:"eur", E:"eur", F:"eur", G:"eur", H:"eur"}, bold:[1, 9],
      rows:[
-       ["Item","Qty","Unit","Total","Notes"],
-       ["Combi boiler 30kW","1","1450","=B2*C2","Includes flue kit"],
-       ["Radiator 600 x 1200","8","96.5","=B3*C3",""],
-       ["Copper pipe 15mm, 3m","24","11.8","=B4*C4",""],
-       ["Fittings pack","6","22","=B5*C5",""],
-       ["Labour, hours","18","55","=B6*C6","Two installers"],
+       ["Date","Close ref","POS","Cash","Payment link","Observed","Ledger","Difference","Status"],
+       ["1-19 Nov","15 closes","25480","3940","2780","=SUM(C2:E2)","32200","=F2-G2","Reconciled"],
+       ["20 Nov","DC-2026-11-20","1710","280","150","=SUM(C3:E3)","2140","=F3-G3","Reconciled"],
+       ["23 Nov","DC-2026-11-23","1540","260","160","=SUM(C4:E4)","1960","=F4-G4","Reconciled"],
+       ["24 Nov","DC-2026-11-24","1880","310","120","=SUM(C5:E5)","2310","=F5-G5","Reconciled"],
+       ["25 Nov","DC-2026-11-25","1655","240","180","=SUM(C6:E6)","2075","=F6-G6","Reconciled"],
+       ["26 Nov","DC-2026-11-26","1600","225","170","=SUM(C7:E7)","1995","=F7-G7","Reconciled"],
        [],
-       ["Subtotal","","","=SUM(D2:D6)",""],
-       ["Trade discount 8%","","","=-D8*0.08","Tier two"],
-       ["VAT 13.5%","","","=(D8+D9)*0.135",""],
-       ["Total","","","=D8+D9+D10",""]
+       ["1-26 Nov","Collections","=SUM(C2:C7)","=SUM(D2:D7)","=SUM(E2:E7)","=SUM(F2:F7)","=SUM(G2:G7)","=SUM(H2:H7)",""],
+       [],
+       ["27 Nov","DC-2026-11-27","1420","380","50","=SUM(C11:E11)","1800","=F11-G11","Open: CASH-050 not in ledger. Owner Sophie Ryan"]
+     ]}
+  ],
+  "d-export": [
+    {name:"Summary", widths:{A:260, C:150, D:260}, fmt:{B:"eur"}, bold:[1],
+     rows:[
+       ["Line","Amount","Source","Notes"],
+       ["Treatment charges posted, 1-26 Nov","44250","Practice ledger","Posted charges, not cash"],
+       ["Collections, 1-26 Nov","42680","Daily close","POS, cash and payment link"],
+       ["Open treatment plans (12)","18400","Treatment plans","Not revenue. Left out of the export"],
+       ["Unreconciled, 27 Nov","50","DC-2026-11-27","CASH-050, with Sophie Ryan"]
      ]},
-    {name:"Margins", widths:{A:210}, fmt:{B:"eur", C:"eur", D:"pct"}, bold:[1],
+    {name:"By channel", widths:{A:180}, fmt:{B:"eur", C:"pct"}, bold:[1, 6],
      rows:[
-       ["Item","Cost","Sell","Margin"],
-       ["Combi boiler 30kW","1180","1450","=1-B2/C2"],
-       ["Radiator 600 x 1200","71","96.5","=1-B3/C3"],
-       ["Copper pipe 15mm, 3m","8.4","11.8","=1-B4/C4"],
-       ["Fittings pack","14.5","22","=1-B5/C5"],
+       ["Channel","Collected","Share"],
+       ["POS","33865","=B2/B6"],
+       ["Cash","5255","=B3/B6"],
+       ["Payment link","3560","=B4/B6"],
        [],
-       ["Average","","","=AVERAGE(D2:D5)"]
+       ["Total, 1-26 Nov","=SUM(B2:B4)","=SUM(C2:C4)"]
      ]}
   ],
-  "d-vans": [
-    {name:"2026", widths:{A:150}, fmt:{B:"eur", C:"eur", D:"eur", E:"eur"}, bold:[1, 9],
+  "d-chair": [
+    {name:"27 Nov", widths:{A:150, E:280}, fmt:{D:"pct"}, bold:[1, 5],
      rows:[
-       ["Van","Fuel","Tolls","Repairs","Total"],
-       ["Van 01","4120","310","860","=SUM(B2:D2)"],
-       ["Van 02","3890","295","240","=SUM(B3:D3)"],
-       ["Van 03","4410","402","1980","=SUM(B4:D4)"],
-       ["Van 04","3760","188","3120","=SUM(B5:D5)"],
-       ["Van 05","4025","330","410","=SUM(B6:D6)"],
-       ["Van 06","2980","120","95","=SUM(B7:D7)"],
+       ["Surgery","Booked","Available","Utilisation","Notes"],
+       ["Surgery 1","300","360","=B2/C2",""],
+       ["Surgery 2","270","360","=B3/C3","APT-1127 cancelled, 14:15-15:00"],
        [],
-       ["All vans","=SUM(B2:B7)","=SUM(C2:C7)","=SUM(D2:D7)","=SUM(E2:E7)"]
+       ["Both surgeries","=B2+B3","=C2+C3","=B5/C5","Minutes"]
      ]}
   ],
-  "d-stock": [
-    {name:"Mallow yard", widths:{A:220}, bold:[1], fmt:{},
+  "d-recalls": [
+    {name:"November", widths:{A:180, B:110, E:260}, bold:[1], fmt:{},
      rows:[
-       ["Item","Bin","Counted","System","Variance"],
-       ["Copper pipe 15mm, 3m","A-04","212","220","=C2-D2"],
-       ["Copper pipe 22mm, 3m","A-05","148","148","=C3-D3"],
-       ["Push-fit elbow 15mm","B-11","640","655","=C4-D4"],
-       ["Radiator valve pair","B-14","96","90","=C5-D5"],
-       ["Expansion vessel 18L","C-02","14","15","=C6-D6"],
-       ["Pressure relief valve","C-07","41","41","=C7-D7"]
+       ["Patient","ID","Recall type","Due","Status"],
+       ["Aoife Kelly","PAT-1091","Routine examination","27 Nov","Needs review"],
+       ["Niamh Murphy","PAT-1042","Hygiene appointment","30 Nov","Reminder sent"],
+       ["Liam Doyle","PAT-1086","Routine examination","2 Dec","Needs review"],
+       ["Ciara Quinn","PAT-1103","Hygiene appointment","3 Dec","Booked"],
+       ["Eoin Gallagher","PAT-1117","Follow-up review","4 Dec","Needs review"],
+       ["Orla Hayes","PAT-1072","Routine examination","7 Dec","Reminder sent"]
      ]}
   ],
-  "d-prices": [
-    {name:"Q1 2027", widths:{A:220}, fmt:{B:"eur", C:"eur", D:"pct"}, bold:[1],
+  "d-tpl-close": [
+    {name:"Close", widths:{A:130}, fmt:{B:"eur", C:"eur", D:"eur", E:"eur", F:"eur", G:"eur"}, bold:[1, 3],
      rows:[
-       ["Item","Trade","Retail","Margin"],
-       ["Combi boiler 30kW","1450","1695","=1-B2/C2"],
-       ["Heat pump 8kW","5200","6150","=1-B3/C3"],
-       ["Radiator 600 x 1200","96.5","129","=1-B4/C4"],
-       ["Thermostatic valve","18.9","26.5","=1-B5/C5"],
-       ["Underfloor manifold, 6 port","310","389","=1-B6/C6"]
+       ["Date","POS","Cash","Payment link","Observed","Ledger","Difference"],
+       ["","0","0","0","=SUM(B2:D2)","0","=E2-F2"],
+       ["Owner","","","","","",""]
      ]}
   ],
-  "d-tpl-costing": [
-    {name:"Costing", widths:{A:210}, fmt:{B:"eur", D:"eur"}, bold:[1, 7],
-     rows:[
-       ["Line","Unit cost","Qty","Total"],
-       ["Materials","0","1","=B2*C2"],
-       ["Labour, hours","55","0","=B3*C3"],
-       ["Hire","0","1","=B4*C4"],
-       ["Waste","0","1","=B5*C5"],
-       [],
-       ["Job total","","","=SUM(D2:D5)"]
-     ]}
-  ],
-  "b-prices-25": [
+  "b-fees-25": [
     {name:"2025", widths:{A:220}, fmt:{B:"eur"}, bold:[1],
-     rows:[["Item","Trade"],["Combi boiler 30kW","1390"],["Radiator 600 x 1200","92"]]}
+     rows:[["Item","Fee"],["New patient examination","75"],["Hygiene appointment","80"]]}
   ]
 };
 
 /* Trackers and pipelines. who: a key of CANVAS_PEOPLE. value: euro, pipelines only. */
 export const CANVAS_BOARDS = {
-  "d-move": {view:"board",
-    columns:[{id:"todo", name:"Not started"},{id:"doing", name:"In progress"},{id:"done", name:"Done"}],
+  "d-sops": {view:"table",
+    columns:[{id:"todo", name:"Not drafted"},{id:"doing", name:"In review"},{id:"done", name:"Adopted"}],
     cards:[
-      {id:"c1", title:"Decide on the Ballincollig lease", col:"doing", who:"me", due:"Thu", tag:"High"},
-      {id:"c2", title:"Reassign Van 04 jobs to Little Island", col:"doing", who:"tom", due:"Today", tag:"High"},
-      {id:"c3", title:"Count and move counter stock", col:"todo", who:"niamh", due:"5 Dec", tag:"Medium"},
-      {id:"c4", title:"Redirect supplier deliveries", col:"todo", who:"tom", due:"8 Dec", tag:"Medium"},
-      {id:"c5", title:"Tell trade customers about the move", col:"todo", who:"aoife", due:"10 Dec", tag:"Low"},
-      {id:"c6", title:"Back up the counter PC", col:"done", who:"niamh", due:"Done", tag:"Low"},
-      {id:"c7", title:"Get three quotes for removals", col:"done", who:"tom", due:"Done", tag:"Medium"}
+      {id:"s01", title:"SOP-001 New patient examination", col:"done", who:"sophie", due:"Adopted", tag:"High"},
+      {id:"s02", title:"SOP-002 Routine examination", col:"done", who:"emma", due:"Adopted", tag:"High"},
+      {id:"s03", title:"SOP-003 Hygiene appointment operational workflow, v1.2 live, v1.3 draft", col:"doing", who:"sarah", due:"Fri", tag:"High"},
+      {id:"s04", title:"SOP-004 Restorative appointment", col:"doing", who:"emma", due:"4 Dec", tag:"Medium"},
+      {id:"s05", title:"SOP-005 Crown consultation", col:"doing", who:"me", due:"4 Dec", tag:"Medium"},
+      {id:"s06", title:"SOP-006 Crown appointment", col:"todo", who:"me", due:"11 Dec", tag:"Medium"},
+      {id:"s07", title:"SOP-007 Bridge consultation", col:"todo", who:"me", due:"11 Dec", tag:"Low"},
+      {id:"s08", title:"SOP-008 Denture consultation", col:"todo", who:"emma", due:"18 Dec", tag:"Low"},
+      {id:"s09", title:"SOP-009 Denture review", col:"todo", who:"emma", due:"18 Dec", tag:"Low"},
+      {id:"s10", title:"SOP-010 Endodontic consultation", col:"todo", who:"me", due:"8 Jan", tag:"Medium"},
+      {id:"s11", title:"SOP-011 Endodontic appointment", col:"todo", who:"me", due:"8 Jan", tag:"Medium"},
+      {id:"s12", title:"SOP-012 Extraction consultation", col:"todo", who:"emma", due:"15 Jan", tag:"Medium"},
+      {id:"s13", title:"SOP-013 Extraction appointment", col:"todo", who:"emma", due:"15 Jan", tag:"Medium"},
+      {id:"s14", title:"SOP-014 Aligner consultation", col:"doing", who:"emma", due:"2 Dec", tag:"Medium"},
+      {id:"s15", title:"SOP-015 Aligner review", col:"todo", who:"emma", due:"22 Jan", tag:"Low"},
+      {id:"s16", title:"SOP-016 Implant consultation", col:"todo", who:"me", due:"22 Jan", tag:"Medium"},
+      {id:"s17", title:"SOP-017 Implant review", col:"todo", who:"me", due:"29 Jan", tag:"Low"},
+      {id:"s18", title:"SOP-018 Emergency appointment intake", col:"done", who:"chloe", due:"Adopted", tag:"High"},
+      {id:"s19", title:"SOP-019 Follow-up review", col:"doing", who:"sophie", due:"Mon", tag:"Medium"},
+      {id:"s20", title:"SOP-020 Patient discharge and recall", col:"done", who:"chloe", due:"Adopted", tag:"High"}
     ]},
   "d-monthend": {view:"table",
     columns:[{id:"todo", name:"Not started"},{id:"doing", name:"In progress"},{id:"done", name:"Done"}],
     cards:[
-      {id:"m1", title:"Bank reconciliation, all accounts", col:"done", who:"aoife", due:"28 Nov", tag:"High"},
-      {id:"m2", title:"Accruals for November", col:"doing", who:"aoife", due:"28 Nov", tag:"Medium"},
-      {id:"m3", title:"Stock valuation from the Mallow count", col:"doing", who:"niamh", due:"29 Nov", tag:"Medium"},
-      {id:"m4", title:"Xero sync errors cleared", col:"todo", who:"tom", due:"29 Nov", tag:"High"},
-      {id:"m5", title:"Management pack to Martin", col:"todo", who:"aoife", due:"2 Dec", tag:"Medium"}
+      {id:"m1", title:"Daily closes reconciled, 1-26 Nov", col:"done", who:"sophie", due:"26 Nov", tag:"High"},
+      {id:"m2", title:"Clear DC-2026-11-27: CASH-050, €50 not in ledger", col:"doing", who:"sophie", due:"Today", tag:"High"},
+      {id:"m3", title:"Recall queue: 6 flagged for review", col:"doing", who:"chloe", due:"Today", tag:"Medium"},
+      {id:"m4", title:"Accountant export, November", col:"todo", who:"sophie", due:"30 Nov", tag:"High"},
+      {id:"m5", title:"Month-end summary to David", col:"todo", who:"sophie", due:"2 Dec", tag:"Medium"}
     ]},
-  "d-pipeline": {view:"board",
-    columns:[{id:"new", name:"New"},{id:"quoted", name:"Quoted"},{id:"talks", name:"Negotiating"},{id:"won", name:"Won"}],
+  "d-enquiries": {view:"board",
+    columns:[{id:"new", name:"New"},{id:"contacted", name:"Contacted"},{id:"waiting", name:"Awaiting response"},{id:"requested", name:"Booking requested"},{id:"booked", name:"Booked"},{id:"closed", name:"Closed"}],
     cards:[
-      {id:"p1", title:"Carrigaline Homes", col:"new", who:"me", due:"Intro call Fri", value:18400},
-      {id:"p2", title:"Bandon Heating Services", col:"new", who:"aoife", due:"Waiting on plans", value:9800},
-      {id:"p3", title:"Kinsale Builders", col:"quoted", who:"me", due:"Quote sent 18 Nov", value:12250},
-      {id:"p4", title:"O'Leary Mechanical", col:"quoted", who:"tom", due:"Quote sent 20 Nov", value:6900},
-      {id:"p5", title:"Cobh Developments", col:"talks", who:"me", due:"Pricing call Mon", value:31000},
-      {id:"p6", title:"Ó Riain, Glanmire", col:"won", who:"aoife", due:"Account opened", value:4300}
+      {id:"e1", title:"ENQ-064, new patient examination (Google Search)", col:"new", who:"chloe", due:"In today 09:12", value:75},
+      {id:"e2", title:"ENQ-063, hygiene appointment (Referral)", col:"contacted", who:"chloe", due:"Called 26 Nov", value:80},
+      {id:"e3", title:"ENQ-062, aligner consultation (Google Search)", col:"waiting", who:"chloe", due:"Callback Mon", value:75},
+      {id:"e4", title:"ENQ-061, emergency appointment (Direct phone)", col:"booked", who:"chloe", due:"Booked 25 Nov", value:90},
+      {id:"e5", title:"ENQ-060, new patient examination (Referral)", col:"requested", who:"chloe", due:"Slot offered 25 Nov", value:75},
+      {id:"e6", title:"ENQ-059, implant consultation (Google Search)", col:"waiting", who:"me", due:"Info sent 24 Nov", value:75},
+      {id:"e7", title:"ENQ-058, routine examination (Other)", col:"booked", who:"chloe", due:"Booked 24 Nov", value:60},
+      {id:"e8", title:"ENQ-057, hygiene appointment (Direct phone)", col:"closed", who:"chloe", due:"No reply after 3 tries", value:0}
+    ]},
+  "d-plans": {view:"board",
+    columns:[{id:"presented", name:"Presented"},{id:"awaiting", name:"Awaiting decision"},{id:"accepted", name:"Accepted"},{id:"scheduled", name:"Scheduled"}],
+    cards:[
+      {id:"t1", title:"Niamh Murphy (PAT-1042), crown plan", col:"presented", who:"emma", due:"Presented 24 Nov", value:1150},
+      {id:"t2", title:"Liam Doyle (PAT-1086), restorative plan", col:"presented", who:"me", due:"Presented 25 Nov", value:640},
+      {id:"t3", title:"Ciara Quinn (PAT-1103), aligner plan", col:"presented", who:"emma", due:"Presented 26 Nov", value:3200},
+      {id:"t4", title:"Eoin Gallagher (PAT-1117), denture plan", col:"presented", who:"me", due:"Presented 26 Nov", value:1480},
+      {id:"t5", title:"Aoife Kelly (PAT-1091), implant plan", col:"awaiting", who:"me", due:"Courtesy call Mon", value:3900},
+      {id:"t6", title:"Patrick Lynch (PAT-1064), bridge plan", col:"awaiting", who:"me", due:"Courtesy call Tue", value:2150},
+      {id:"t7", title:"Orla Hayes (PAT-1072), endodontic plan", col:"awaiting", who:"emma", due:"Patient to call back", value:890},
+      {id:"t8", title:"Seán Kavanagh (PAT-1110), restorative plan", col:"awaiting", who:"emma", due:"Courtesy call Wed", value:520},
+      {id:"t9", title:"Gráinne Moran (PAT-1058), crown plan", col:"accepted", who:"me", due:"To schedule", value:1150},
+      {id:"t10", title:"Declan Foley (PAT-1099), aligner plan", col:"accepted", who:"emma", due:"To schedule", value:2400},
+      {id:"t11", title:"Maeve Doherty (PAT-1081), restorative plan", col:"accepted", who:"emma", due:"To schedule", value:380},
+      {id:"t12", title:"Ronan Burke (PAT-1095), extraction plan", col:"accepted", who:"me", due:"To schedule", value:540},
+      {id:"t13", title:"Tara Whelan (PAT-1049), crown plan", col:"scheduled", who:"me", due:"Booked 3 Dec", value:1150},
+      {id:"t14", title:"Conor Reilly (PAT-1077), restorative plan", col:"scheduled", who:"emma", due:"Booked 8 Dec", value:460}
     ]}
 };
 
@@ -297,11 +328,11 @@ export const CANVAS_TEMPLATES = [
   {id:"t-tracker", kind:"tracker", title:"Blank tracker", sub:"Table and board views", blank:true},
   {id:"t-pipeline", kind:"pipeline", title:"Blank pipeline", sub:"Stages you drag cards through", blank:true},
   {id:"t-meeting", kind:"page", title:"Meeting notes", sub:"Who was there, decisions, actions", from:"t-meeting"},
-  {id:"t-proposal", kind:"page", title:"Client proposal", sub:"Scope, price, programme, terms", from:"d-tpl-proposal"},
-  {id:"t-survey", kind:"page", title:"Site survey", sub:"Property, readings, recommendation", from:"d-tpl-survey"},
-  {id:"t-costing", kind:"sheet", title:"Job costing", sub:"Materials, labour and a job total", from:"d-tpl-costing"},
-  {id:"t-stock", kind:"sheet", title:"Stock count", sub:"Counted against the system", from:"d-stock"},
+  {id:"t-sop", kind:"page", title:"SOP", sub:"Purpose, owner, version, operational steps", from:"d-tpl-sop"},
+  {id:"t-huddle", kind:"page", title:"Morning huddle", sub:"Today, yesterday, anything else", from:"d-tpl-huddle"},
+  {id:"t-close", kind:"sheet", title:"Daily close", sub:"POS, cash and payment link against the ledger", from:"d-tpl-close"},
+  {id:"t-chair", kind:"sheet", title:"Chair minutes", sub:"Booked against available, per surgery", from:"d-chair"},
   {id:"t-checklist", kind:"tracker", title:"Month-end checklist", sub:"Owners, due dates, status", from:"d-monthend"},
-  {id:"t-sales", kind:"pipeline", title:"Sales pipeline", sub:"New to won, with values", from:"d-pipeline"},
+  {id:"t-enquiry", kind:"pipeline", title:"Enquiry pipeline", sub:"New to booked, by channel", from:"d-enquiries"},
   {id:"t-onboard", kind:"page", title:"Staff onboarding", sub:"The first week, step by step", from:"d-onboarding"}
 ];

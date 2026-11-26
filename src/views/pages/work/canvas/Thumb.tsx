@@ -75,7 +75,7 @@ function SheetThumb({ sheet }: { sheet?: Sheet }) {
 
 function BoardThumb({ board, kind }: { board?: Board; kind: Kind }) {
   const cols = board?.columns || (kind === "pipeline"
-    ? [{ id: "a", name: "New" }, { id: "b", name: "Quoted" }, { id: "c", name: "Won" }]
+    ? [{ id: "a", name: "New" }, { id: "b", name: "Contacted" }, { id: "c", name: "Booked" }]
     : [{ id: "a", name: "Not started" }, { id: "b", name: "In progress" }, { id: "c", name: "Done" }]);
   return (
     <div className="cv-thumb-board">
